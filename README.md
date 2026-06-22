@@ -1,4 +1,4 @@
-# Unalome V3 - Plataforma Educativa
+# Unalome - Plataforma Educativa
 
 ![Status](https://img.shields.io/badge/Estado-En%20Desarrollo-FFD700?style=for-the-badge)
 ![Tech](https://img.shields.io/badge/Full%20Stack-Node.js%20%2B%20React-61DAFB?style=for-the-badge)
