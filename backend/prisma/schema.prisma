@@ -1,0 +1,293 @@
+// ============================================================
+// PRISMA SCHEMA — UNALOME v2
+// ============================================================
+
+generator client {
+    provider = "prisma-client-js"
+}
+
+datasource db {
+    provider = "postgresql"
+    url      = env("DATABASE_URL")
+}
+
+
+// ============================================================
+// ENUMS
+// ============================================================
+
+    enum Rol {
+    ADMIN
+    DOCENTE
+    ALUMNO
+    }
+
+    enum TipoModulo {
+    VIDEO
+    INFORMACION
+    TAREA
+    }
+
+    enum EstadoEntrega {
+    PENDIENTE
+    APROBADO
+    RECHAZADO
+    }
+
+    enum EstadoOrden {
+    PENDIENTE
+    CONFIRMADO
+    CANCELADO
+    }
+
+    enum EstadoCertificado {
+    SOLICITADO
+    EMITIDO
+    }
+
+
+    // ============================================================
+    // MODELOS
+    // ============================================================
+
+    model User {
+    id        Int      @id @default(autoincrement())
+    email     String   @unique
+    password  String
+    nombre    String
+    apellido  String
+    avatar    String?
+    rol       Rol      @default(ALUMNO)
+    activo    Boolean  @default(true)
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    // Relaciones
+    programasDocente Program[]        @relation("DocentePrograms")
+    enrollments      Enrollment[]
+    submissions      Submission[]
+    moduleProgress   ModuleProgress[] // ← NUEVO: registro de módulos vistos
+    orders           Order[]
+    messagesSent     Message[]        @relation("MessageSender")
+    messagesReceived Message[]        @relation("MessageReceiver")
+    announcements    Announcement[]
+    certificates     Certificate[]
+    chats            ChatParticipant[]
+    }
+
+
+    model Program {
+    id          Int      @id @default(autoincrement())
+    nombre      String
+    descripcion String?
+    imagen      String?
+    docenteId   Int
+    docente     User     @relation("DocentePrograms", fields: [docenteId], references: [id])
+    activo      Boolean  @default(true)
+    createdAt   DateTime @default(now())
+    updatedAt   DateTime @updatedAt
+
+    modules       Module[]
+    enrollments   Enrollment[]
+    announcements Announcement[]
+    }
+
+
+    model Enrollment {
+    id        Int      @id @default(autoincrement())
+    alumnoId  Int
+    alumno    User     @relation(fields: [alumnoId], references: [id])
+    programId Int
+    program   Program  @relation(fields: [programId], references: [id])
+    createdAt DateTime @default(now())
+
+    @@unique([alumnoId, programId])
+    }
+
+
+    model Module {
+    id          Int        @id @default(autoincrement())
+    titulo      String
+    descripcion String?
+    tipo        TipoModulo
+    videoUrl    String?
+    contenido   String?
+    orden       Int        @default(0)
+    programId   Int
+    program     Program    @relation(fields: [programId], references: [id])
+    publicado   Boolean    @default(false)
+    createdAt   DateTime   @default(now())
+    updatedAt   DateTime   @updatedAt
+
+    submissions    Submission[]
+    moduleProgress ModuleProgress[] // ← NUEVO: quiénes lo vieron
+    }
+
+
+    // ============================================================
+    // NUEVO: ModuleProgress
+    // Registra qué módulos (VIDEO/INFORMACIÓN) vio cada alumno.
+    // Es la pieza que faltaba para calcular el % de progreso.
+    //
+    // La lógica completa de progreso queda así:
+    //   - VIDEO/INFORMACION → existe un ModuleProgress con visto=true
+    //   - TAREA             → existe una Submission con estado=APROBADO
+    //
+    // % = (módulos completados / total módulos publicados) × 100
+    // ============================================================
+    model ModuleProgress {
+    id        Int      @id @default(autoincrement())
+    alumnoId  Int
+    alumno    User     @relation(fields: [alumnoId], references: [id])
+    moduleId  Int
+    module    Module   @relation(fields: [moduleId], references: [id])
+    visto     Boolean  @default(false)
+    createdAt DateTime @default(now())
+
+    // Un alumno solo puede tener un registro por módulo
+    @@unique([alumnoId, moduleId])
+    }
+
+
+    model Submission {
+    id           Int           @id @default(autoincrement())
+    alumnoId     Int
+    alumno       User          @relation(fields: [alumnoId], references: [id])
+    moduleId     Int
+    module       Module        @relation(fields: [moduleId], references: [id])
+    contenido    String?
+    archivoUrl   String?
+    estado       EstadoEntrega @default(PENDIENTE)
+    calificacion Float?
+    feedback     String?
+    createdAt    DateTime      @default(now())
+    updatedAt    DateTime      @updatedAt
+
+    @@unique([alumnoId, moduleId])
+    }
+
+
+    // ============================================================
+    // Course — curso online a la venta
+    // Ahora tiene CourseModules propios en lugar de un String
+    // de contenido. El alumno compra → accede a los módulos.
+    // ============================================================
+    model Course {
+    id          Int            @id @default(autoincrement())
+    titulo      String
+    descripcion String
+    precio      Float
+    imagen      String?
+    // "contenido" lo sacamos — ahora el contenido está en CourseModule
+    publicado   Boolean        @default(false)
+    createdAt   DateTime       @default(now())
+    updatedAt   DateTime       @updatedAt
+
+    courseModules CourseModule[] // ← NUEVO: módulos del curso
+    orders        Order[]
+    }
+
+
+    // ============================================================
+    // NUEVO: CourseModule
+    // Módulos de un curso online. Similar a Module pero:
+    //   - No tiene tipo TAREA (no hay entregas en cursos online)
+    //   - No tiene relación con Submission ni ModuleProgress
+    //   - El acceso está controlado por Order (compraste = accedés)
+    //
+    // TipoCursoModulo es un enum propio para dejar clara
+    // la diferencia con TipoModulo del programa presencial.
+    // ============================================================
+    enum TipoCursoModulo {
+    VIDEO
+    INFORMACION
+    }
+
+    model CourseModule {
+    id          Int             @id @default(autoincrement())
+    titulo      String
+    descripcion String?
+    tipo        TipoCursoModulo
+    videoUrl    String?         // Para tipo VIDEO: URL de YouTube/Vimeo
+    contenido   String?         // Para tipo INFORMACION: texto o URL de PDF
+    orden       Int             @default(0)
+    courseId    Int
+    course      Course          @relation(fields: [courseId], references: [id])
+    publicado   Boolean         @default(false)
+    createdAt   DateTime        @default(now())
+    updatedAt   DateTime        @updatedAt
+    }
+
+
+    model Order {
+    id          Int         @id @default(autoincrement())
+    userId      Int
+    user        User        @relation(fields: [userId], references: [id])
+    courseId    Int
+    course      Course      @relation(fields: [courseId], references: [id])
+    estado      EstadoOrden @default(PENDIENTE)
+    total       Float
+    comprobante String?
+    alias       String?
+    createdAt   DateTime    @default(now())
+    updatedAt   DateTime    @updatedAt
+
+    @@unique([userId, courseId])
+    }
+
+
+    model Announcement {
+    id        Int      @id @default(autoincrement())
+    titulo    String
+    contenido String
+    docenteId Int
+    docente   User     @relation(fields: [docenteId], references: [id])
+    programId Int
+    program   Program  @relation(fields: [programId], references: [id])
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+    }
+
+
+    model Chat {
+    id           Int               @id @default(autoincrement())
+    createdAt    DateTime          @default(now())
+    participants ChatParticipant[]
+    messages     Message[]
+    }
+
+    model ChatParticipant {
+    id     Int  @id @default(autoincrement())
+    chatId Int
+    chat   Chat @relation(fields: [chatId], references: [id])
+    userId Int
+    user   User @relation(fields: [userId], references: [id])
+
+    @@unique([chatId, userId])
+    }
+
+    model Message {
+    id         Int      @id @default(autoincrement())
+    contenido  String
+    chatId     Int
+    chat       Chat     @relation(fields: [chatId], references: [id])
+    senderId   Int
+    sender     User     @relation("MessageSender", fields: [senderId], references: [id])
+    receiverId Int
+    receiver   User     @relation("MessageReceiver", fields: [receiverId], references: [id])
+    leido      Boolean  @default(false)
+    createdAt  DateTime @default(now())
+    }
+
+
+    model Certificate {
+    id        Int               @id @default(autoincrement())
+    userId    Int
+    user      User              @relation(fields: [userId], references: [id])
+    programId Int
+    estado    EstadoCertificado @default(SOLICITADO)
+    createdAt DateTime          @default(now())
+    updatedAt DateTime          @updatedAt
+
+    @@unique([userId, programId])
+}
