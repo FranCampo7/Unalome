@@ -84,6 +84,6 @@ Roadmap
 - [ ] Mejoras en UI/UX y accesibilidad
 
 👤 Autor
-Francisco Campo
-Desarrollador Full Stack
-GitHub
+Francisco Campodonico
+
+Desarrollador Full Stack - GitHub
