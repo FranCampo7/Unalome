@@ -20,6 +20,7 @@ import AdminDashboard   from '../pages/admin/AdminDashboard'
 import UsersManager     from '../pages/admin/UsersManager'
 import OrdersManager    from '../pages/admin/OrdersManager'
 import CoursesManager   from '../pages/admin/CoursesManager'
+import ProgramasManager from '../pages/admin/ProgramasManager'
 import ProgramaManager  from '../pages/docente/ProgramaManager'
 
 const PageLoader = () => (
@@ -99,6 +100,9 @@ const AppRouter = () => {
           } />
           <Route path="/admin/ordenes" element={
             <ProtectedRoute roles={['ADMIN']}><OrdersManager /></ProtectedRoute>
+          } />
+          <Route path="/admin/programas" element={
+            <ProtectedRoute roles={['ADMIN']}><ProgramasManager /></ProtectedRoute>
           } />
         </Routes>
       </main>

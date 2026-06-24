@@ -30,3 +30,4 @@ prisma/migrations/*/
 
 # Otros
 *.zip
+backend/uploads/

@@ -47,6 +47,19 @@ import * as programsService from './programs.service.js'
     } catch (error) { next(error) }
 }
 
+export const deleteProgram = async (req, res, next) => {
+    try {
+        const id = parseInt(req.params.id)
+        if (isNaN(id)) return res.status(400).json({ error: 'ID inválido.' })
+        const resultado = await programsService.deleteProgram(id)
+        // Si quedó con activo:false fue soft-delete (tenía alumnos)
+        const mensaje = resultado.activo === false
+            ? 'Programa desactivado (tenía alumnos inscriptos).'
+            : 'Programa eliminado correctamente.'
+        res.json({ mensaje, programa: resultado })
+    } catch (error) { next(error) }
+}
+
 export const getAlumnos = async (req, res, next) => {
     try {
         const programId = parseInt(req.params.id)

@@ -31,7 +31,8 @@ import prisma from '../../config/db.js'
         include: {
         docente: { select: { id: true, nombre: true, apellido: true } },
         modules: {
-            where: { publicado: true }, // Alumnos solo ven módulos publicados
+            // Alumnos solo ven módulos publicados; docentes y admins ven todos
+            where: rol === 'ALUMNO' ? { publicado: true } : {},
             orderBy: { orden: 'asc' },
         },
         announcements: {
@@ -103,6 +104,34 @@ import prisma from '../../config/db.js'
         ...(data.activo !== undefined && { activo: data.activo }),
         }
     })
+}
+
+export const deleteProgram = async (id) => {
+    const programa = await prisma.program.findUnique({
+        where: { id },
+        include: {
+            _count: { select: { enrollments: true, modules: true } }
+        }
+    })
+
+    if (!programa) {
+        const error = new Error('Programa no encontrado.')
+        error.statusCode = 404
+        throw error
+    }
+
+    // Si el programa tiene alumnos inscriptos, hacemos soft-delete (activo: false)
+    // para no perder el historial de los alumnos
+    if (programa._count.enrollments > 0) {
+        return prisma.program.update({
+            where: { id },
+            data: { activo: false }
+        })
+    }
+
+    // Sin alumnos: eliminamos módulos y luego el programa
+    await prisma.module.deleteMany({ where: { programId: id } })
+    return prisma.program.delete({ where: { id } })
 }
 
 // Obtener alumnos de un programa (para el docente)

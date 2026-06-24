@@ -53,11 +53,11 @@ const AdminDashboard = () => {
             desc: 'Gestionar el catálogo de cursos online.',
         },
         {
-            to: '/docente',
+            to: '/admin/programas',
             icon: <ClipboardList size={22} />,
             color: 'var(--color-success)',
             titulo: 'Programas',
-            desc: 'Gestionar programas, módulos y entregas.',
+            desc: 'Crear, editar y eliminar programas del instituto.',
         },
     ]
 
