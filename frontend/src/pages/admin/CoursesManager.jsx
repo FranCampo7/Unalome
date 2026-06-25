@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { BookOpen, Plus, Pencil, Eye, EyeOff, Trash2, X, Save, ChevronDown, ChevronUp, Video, FileText } from 'lucide-react'
+import { BookOpen, Plus, Pencil, Eye, EyeOff, Trash2, X, Save, ChevronDown, ChevronUp, Video, FileText , ArrowLeft} from 'lucide-react'
+import { Link } from 'react-router-dom'
 import api from '../../api/axios'
 
 const cursoVacio  = { titulo: '', descripcion: '', precio: '', imagen: '', publicado: false }
@@ -136,6 +137,14 @@ const CoursesManager = () => {
   return (
     <div style={{ padding: 'var(--spacing-2xl) 0' }}>
       <div className="container">
+          {/* Volver al panel admin */}
+          <Link to="/admin" style={{
+            display: 'inline-flex', alignItems: 'center', gap: 6,
+            color: 'var(--color-text-muted)', marginBottom: 'var(--spacing-xl)',
+            fontSize: '0.9rem', textDecoration: 'none'
+          }}>
+            <ArrowLeft size={16} /> Volver al panel
+          </Link>
 
         {/* Header */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--spacing-xl)', flexWrap: 'wrap', gap: 'var(--spacing-md)' }}>

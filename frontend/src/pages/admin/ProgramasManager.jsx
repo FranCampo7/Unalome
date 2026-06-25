@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { BookOpen, Plus, Pencil, Trash2, X, Save, Users, ClipboardList } from 'lucide-react'
+import { BookOpen, Plus, Pencil, Trash2, X, Save, Users, ClipboardList , ArrowLeft} from 'lucide-react'
+import { Link } from 'react-router-dom'
 import api from '../../api/axios'
 
 const programaVacio = { nombre: '', descripcion: '', imagen: '', docenteId: '' }
@@ -102,6 +103,14 @@ const ProgramasManager = () => {
   return (
     <div style={{ padding: 'var(--spacing-2xl) 0' }}>
       <div className="container">
+          {/* Volver al panel admin */}
+          <Link to="/admin" style={{
+            display: 'inline-flex', alignItems: 'center', gap: 6,
+            color: 'var(--color-text-muted)', marginBottom: 'var(--spacing-xl)',
+            fontSize: '0.9rem', textDecoration: 'none'
+          }}>
+            <ArrowLeft size={16} /> Volver al panel
+          </Link>
 
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--spacing-2xl)' }}>
           <div>
@@ -171,6 +180,18 @@ const ProgramasManager = () => {
                 </div>
 
                 <div style={{ display: 'flex', gap: 'var(--spacing-sm)', flexShrink: 0 }}>
+                  <Link
+                    to={`/admin/programas/${prog.id}`}
+                    title="Ver módulos"
+                    style={{
+                      width: 36, height: 36, borderRadius: 'var(--radius-md)',
+                      display: 'flex', alignItems: 'center', justifyContent: 'center',
+                      background: 'rgba(109,40,217,0.08)', color: 'var(--color-primary)',
+                      border: '1px solid var(--color-border)', textDecoration: 'none'
+                    }}
+                  >
+                    <BookOpen size={16} />
+                  </Link>
                   <button
                     onClick={() => abrirEditar(prog)}
                     title="Editar"

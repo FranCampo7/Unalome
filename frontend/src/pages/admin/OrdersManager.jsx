@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { ShoppingBag, Search, Check, X, Filter } from 'lucide-react'
+import { ShoppingBag, Search, Check, X, Filter , ArrowLeft} from 'lucide-react'
+import { Link } from 'react-router-dom'
 import api from '../../api/axios'
 
 const ESTADOS = ['PENDIENTE', 'CONFIRMADO', 'CANCELADO']
@@ -92,6 +93,14 @@ const OrdersManager = () => {
     return (
         <div style={{ padding: 'var(--spacing-2xl) 0' }}>
             <div className="container">
+          {/* Volver al panel admin */}
+          <Link to="/admin" style={{
+            display: 'inline-flex', alignItems: 'center', gap: 6,
+            color: 'var(--color-text-muted)', marginBottom: 'var(--spacing-xl)',
+            fontSize: '0.9rem', textDecoration: 'none'
+          }}>
+            <ArrowLeft size={16} /> Volver al panel
+          </Link>
 
                 {/* Header */}
                 <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 'var(--spacing-md)', marginBottom: 'var(--spacing-xl)' }}>

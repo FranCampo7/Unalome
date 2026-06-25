@@ -67,7 +67,7 @@ const AppRouter = () => {
           <Route path="/carrito"  element={<CartPage />} />
           <Route path="/checkout" element={<CheckoutPage />} />
           <Route path="/docente/programas/:id" element={
-            <ProtectedRoute roles={['DOCENTE', 'ADMIN']}><ProgramaManager /></ProtectedRoute>
+            <ProtectedRoute roles={['DOCENTE']}><ProgramaManager /></ProtectedRoute>
           } />
           <Route path="/admin/cursos" element={
             <ProtectedRoute roles={['ADMIN']}><CoursesManager /></ProtectedRoute>
@@ -103,6 +103,9 @@ const AppRouter = () => {
           } />
           <Route path="/admin/programas" element={
             <ProtectedRoute roles={['ADMIN']}><ProgramasManager /></ProtectedRoute>
+          } />
+          <Route path="/admin/programas/:id" element={
+            <ProtectedRoute roles={['ADMIN']}><ProgramaManager readOnly /></ProtectedRoute>
           } />
         </Routes>
       </main>

@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom'
 import { MapPin, Phone, Instagram } from 'lucide-react'
+import { useAuth } from '../../context/AuthContext'
 
 const Footer = () => {
+    const { usuario } = useAuth()
     return (
         <footer style={{
         background: 'var(--color-bg-dark)',
@@ -53,17 +55,26 @@ const Footer = () => {
                 textTransform: 'uppercase', letterSpacing: '1px'
                 }}>Plataforma</h4>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-sm)' }}>
-                {[
-                    { to: '/cursos', label: 'Cursos online' },
-                    { to: '/login', label: 'Acceso alumnos' },
-                    { to: '/registro', label: 'Crear cuenta' },
-                ].map(link => (
-                    <Link key={link.to} to={link.to} style={{
-                    color: 'rgba(255,255,255,0.65)', fontSize: '0.9rem',
-                    transition: 'var(--transition)',
-                    ':hover': { color: 'white' }
-                    }}>{link.label}</Link>
-                ))}
+                <Link to="/cursos" style={{ color: 'rgba(255,255,255,0.65)', fontSize: '0.9rem' }}>
+                    Cursos online
+                </Link>
+                {!usuario ? (
+                    <>
+                    <Link to="/login" style={{ color: 'rgba(255,255,255,0.65)', fontSize: '0.9rem' }}>
+                        Acceso alumnos
+                    </Link>
+                    <Link to="/registro" style={{ color: 'rgba(255,255,255,0.65)', fontSize: '0.9rem' }}>
+                        Crear cuenta
+                    </Link>
+                    </>
+                ) : (
+                    <Link
+                    to={usuario.rol === 'ADMIN' ? '/admin' : usuario.rol === 'DOCENTE' ? '/docente' : '/alumno'}
+                    style={{ color: 'rgba(255,255,255,0.65)', fontSize: '0.9rem' }}
+                    >
+                    Ir al panel
+                    </Link>
+                )}
                 </div>
             </div>
 

@@ -11,8 +11,10 @@ const TIPOS = [
 
     const moduloVacio = { titulo: '', descripcion: '', tipo: 'INFORMACION', videoUrl: '', contenido: '', publicado: false }
 
-    const ProgramaManager = () => {
+    const ProgramaManager = ({ readOnly = false }) => {
     const { id: programId } = useParams()
+    // readOnly = true cuando entra el admin — el link de volver cambia según rol
+    const backTo = readOnly ? '/admin/programas' : '/docente'
 
     const [programa, setPrograma]   = useState(null)
     const [modulos, setModulos]     = useState([])
@@ -94,8 +96,10 @@ const TIPOS = [
             // Crear módulo nuevo
             await api.post(`/programs/${programId}/modules`, form)
         }
-        await cargarDatos()
+        // cerrarForm primero para evitar race condition con el state del form,
+        // luego recargamos la lista fresca desde el server
         cerrarForm()
+        await cargarDatos()
         } catch (err) {
         setFormError(err.message || 'Error al guardar el módulo.')
         } finally {
@@ -136,7 +140,7 @@ const TIPOS = [
         <div className="container">
 
             {/* Volver */}
-            <Link to="/docente" style={{
+            <Link to={backTo} style={{
             display: 'inline-flex', alignItems: 'center', gap: 6,
             color: 'var(--color-text-muted)', marginBottom: 'var(--spacing-xl)', fontSize: '0.9rem'
             }}>
@@ -156,13 +160,15 @@ const TIPOS = [
                 {modulos.filter(m => m.publicado).length} publicado{modulos.filter(m => m.publicado).length !== 1 ? 's' : ''}
                 </p>
             </div>
+            {!readOnly && (
             <button className="btn btn-primary" onClick={abrirNuevo}>
                 <Plus size={18} /> Agregar módulo
             </button>
+            )}
             </div>
 
-            {/* Formulario crear/editar */}
-            {showForm && (
+            {/* Formulario crear/editar — solo visible para docente */}
+            {!readOnly && showForm && (
             <div style={{
                 background: 'white', border: '2px solid var(--color-primary)',
                 borderRadius: 'var(--radius-lg)', padding: 'var(--spacing-xl)',
@@ -403,8 +409,8 @@ const TIPOS = [
                         }}>{tipo?.label}</span>
                     </div>
 
-                    {/* Acciones */}
-                    <div style={{ display: 'flex', gap: 'var(--spacing-sm)', flexShrink: 0 }}>
+                    {/* Acciones — solo visibles para docente, no en vista admin */}
+                    {!readOnly && <div style={{ display: 'flex', gap: 'var(--spacing-sm)', flexShrink: 0 }}>
                         {/* Toggle publicado */}
                         <button
                         onClick={() => togglePublicado(modulo)}
@@ -447,7 +453,7 @@ const TIPOS = [
                         >
                         <Trash2 size={16} />
                         </button>
-                    </div>
+                    </div>}
                     </div>
                 )
                 })}
