@@ -1,0 +1,20 @@
+{
+  "titulo": "Unalome — Plataforma Educativa",
+  "descripcion": "Plataforma e-learning completa para instituto educativo. Sistema de módulos con video, entregas de tareas, revisión docente, chat, certificados y gestión de órdenes. Backend Node/Express + PostgreSQL, frontend React.",
+  "categoria": "premium",
+  "tags": [
+    "Premium",
+    "EdTech",
+    "Plataforma"
+  ],
+  "tecnologias": [
+    "React",
+    "Node.js",
+    "PostgreSQL",
+    "Prisma",
+    "JWT"
+  ],
+  "url": "",
+  "estado": "en-construccion",
+  "destacado": true
+}
