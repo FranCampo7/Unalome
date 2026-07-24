@@ -29,7 +29,7 @@ app.use(cors({
 
 app.use(express.json({ limit: '10mb' }))
 app.use(express.urlencoded({ extended: true, limit: '10mb' }))
-app.use('/uploads', express.static(path.join(__dirname, '../../uploads')))
+app.use('/uploads', express.static(path.join(__dirname, '../uploads')))
 
 if (process.env.NODE_ENV === 'development') {
     app.use((req, res, next) => { console.log(`📨 ${req.method} ${req.path}`); next() })
@@ -58,14 +58,16 @@ app.use((req, res) => {
 })
 
 // Error handler global
+// Mantiene la misma forma { error: string } que ya usan los controllers
+// para sus validaciones manuales, para que el frontend no tenga que
+// distinguir entre errores "manuales" y errores lanzados por los services.
 app.use((err, req, res, next) => {
     console.error('❌', err.message)
     if (process.env.NODE_ENV === 'development') console.error(err.stack)
     res.status(err.statusCode || 500).json({
-    error: {
-        message: err.message || 'Error interno del servidor',
-        ...(process.env.NODE_ENV === 'development' && { stack: err.stack })
-    }
+    error: err.message || 'Error interno del servidor',
+    ...(err.code && { code: err.code }),
+    ...(process.env.NODE_ENV === 'development' && { stack: err.stack })
     })
 })
 

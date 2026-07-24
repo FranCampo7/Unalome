@@ -4,7 +4,7 @@ import { Copy, CheckCircle2, ShoppingBag, AlertTriangle, ArrowLeft } from 'lucid
 import useCartStore from '../../store/cartStore'
 import api from '../../api/axios'
 
-const ALIAS_TRANSFERENCIA = 'UNALOME.INSTITUTO'
+const ALIAS_TRANSFERENCIA = import.meta.env.VITE_ALIAS_TRANSFERENCIA || 'UNALOME.INSTITUTO'
 
 const CheckoutPage = () => {
     const navigate = useNavigate()
@@ -33,7 +33,7 @@ const CheckoutPage = () => {
             clearCart()
             setOrdenesCreadas(true)
         } catch (err) {
-            setError(err.error || err.message || 'No se pudo procesar la compra. Intentá de nuevo.')
+            setError(err.message || 'No se pudo procesar la compra. Intentá de nuevo.')
         } finally {
             setProcesando(false)
         }

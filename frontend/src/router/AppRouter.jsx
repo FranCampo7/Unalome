@@ -22,10 +22,29 @@ import OrdersManager    from '../pages/admin/OrdersManager'
 import CoursesManager   from '../pages/admin/CoursesManager'
 import ProgramasManager from '../pages/admin/ProgramasManager'
 import ProgramaManager  from '../pages/docente/ProgramaManager'
+import ChatPage         from '../pages/chat/ChatPage'
 
 const PageLoader = () => (
   <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '100vh' }}>
     <div className="spinner" />
+  </div>
+)
+
+const UnauthorizedPage = () => (
+  <div style={{ textAlign: 'center', padding: '80px 20px' }}>
+    <h2>No tenés permiso para ver esta página</h2>
+    <p style={{ color: 'var(--color-text-muted)', marginTop: 8 }}>
+      Tu cuenta no tiene el rol necesario para acceder a esta sección.
+    </p>
+  </div>
+)
+
+const NotFoundPage = () => (
+  <div style={{ textAlign: 'center', padding: '80px 20px' }}>
+    <h2>Página no encontrada</h2>
+    <p style={{ color: 'var(--color-text-muted)', marginTop: 8 }}>
+      La dirección a la que intentaste acceder no existe.
+    </p>
   </div>
 )
 
@@ -72,11 +91,12 @@ const AppRouter = () => {
           <Route path="/admin/cursos" element={
             <ProtectedRoute roles={['ADMIN']}><CoursesManager /></ProtectedRoute>
           } />
-          <Route path="*" element={
-            <div style={{ textAlign: 'center', padding: '80px 20px' }}>
-              <h2>Página en construcción</h2>
-              <p style={{ color: 'var(--color-text-muted)', marginTop: 8 }}>Esta sección estará disponible pronto.</p>
-            </div>
+          <Route path="/unauthorized" element={<UnauthorizedPage />} />
+          <Route path="/chat" element={
+            <ProtectedRoute roles={['ALUMNO', 'DOCENTE', 'ADMIN']}><ChatPage /></ProtectedRoute>
+          } />
+          <Route path="/chat/:userId" element={
+            <ProtectedRoute roles={['ALUMNO', 'DOCENTE', 'ADMIN']}><ChatPage /></ProtectedRoute>
           } />
           <Route path="/alumno/entregas" element={
             <ProtectedRoute roles={['ALUMNO']}>
@@ -104,6 +124,7 @@ const AppRouter = () => {
           <Route path="/admin/programas" element={
             <ProtectedRoute roles={['ADMIN']}><ProgramasManager /></ProtectedRoute>
           } />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
       <Footer />

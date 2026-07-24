@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import { Video, FileText, ClipboardList, ChevronRight, ArrowLeft, CheckCircle, Clock, XCircle } from 'lucide-react'
+import { Video, FileText, ClipboardList, ChevronRight, ArrowLeft, CheckCircle, Clock, XCircle, MessageCircle } from 'lucide-react'
 import api from '../../api/axios'
 
 const iconoTipo = {
@@ -80,9 +80,20 @@ const iconoTipo = {
                 {programa.descripcion}
                 </p>
             )}
-            <p style={{ opacity: 0.75, fontSize: '0.85rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-md)', flexWrap: 'wrap' }}>
+                <p style={{ opacity: 0.75, fontSize: '0.85rem' }}>
                 Docente: {programa?.docente?.nombre} {programa?.docente?.apellido}
-            </p>
+                </p>
+                {programa?.docente?.id && (
+                <Link
+                    to={`/chat/${programa.docente.id}`}
+                    className="btn"
+                    style={{ background: 'rgba(255,255,255,0.15)', color: 'white', padding: '4px 12px', fontSize: '0.8rem' }}
+                >
+                    <MessageCircle size={14} /> Chatear con el docente
+                </Link>
+                )}
+            </div>
 
             {/* Barra de progreso */}
             {progress && (

@@ -31,3 +31,6 @@ prisma/migrations/*/
 # Otros
 *.zip
 backend/uploads/
+
+# Documentación interna de auditoría/cambios (solo para el equipo, no se sube)
+AUDITORIA_CAMBIOS.md

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { ArrowLeft, Plus, Edit2, Trash2, Eye, EyeOff, Video, FileText, ClipboardList, Save, X, GripVertical } from 'lucide-react'
 import api from '../../api/axios'
+import { useAuth } from '../../context/AuthContext'
 
 const TIPOS = [
     { value: 'VIDEO',       label: 'Video',    icon: <Video size={16} />,       color: 'var(--color-info)' },
@@ -13,6 +14,7 @@ const TIPOS = [
 
     const ProgramaManager = () => {
     const { id: programId } = useParams()
+    const { esAdmin } = useAuth()
 
     const [programa, setPrograma]   = useState(null)
     const [modulos, setModulos]     = useState([])
@@ -434,7 +436,8 @@ const TIPOS = [
                         <Edit2 size={16} />
                         </button>
 
-                        {/* Eliminar */}
+                        {/* Eliminar — solo el docente a cargo puede eliminar módulos individuales */}
+                        {!esAdmin && (
                         <button
                         onClick={() => eliminar(modulo)}
                         title="Eliminar"
@@ -447,6 +450,7 @@ const TIPOS = [
                         >
                         <Trash2 size={16} />
                         </button>
+                        )}
                     </div>
                     </div>
                 )

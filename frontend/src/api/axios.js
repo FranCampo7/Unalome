@@ -62,8 +62,14 @@ api.interceptors.response.use(
       return Promise.reject(response.data)
     }
 
-    // Para el resto de errores, extraemos el mensaje del backend
-    return Promise.reject(response.data?.error || response.data || { message: 'Error inesperado.' })
+    // Para el resto de errores, normalizamos siempre a { message, code?, detalles? }
+    // El backend responde { error: "texto" } (validaciones y errores de service
+    // por igual), así que acá lo convertimos a la forma que usan los componentes.
+    return Promise.reject({
+      message: response.data?.error || 'Error inesperado.',
+      code: response.data?.code,
+      detalles: response.data?.detalles,
+    })
   }
 )
 
