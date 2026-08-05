@@ -25,7 +25,7 @@ const CourseDetailPage = () => {
         setLoading(true)
         api.get(`/courses/${id}`)
             .then(({ data }) => setCurso(data.curso))
-            .catch((err) => setError(err.error || err.message || 'No se pudo cargar el curso.'))
+            .catch((err) => setError(err.message || 'No se pudo cargar el curso.'))
             .finally(() => setLoading(false))
     }, [id])
 
@@ -93,7 +93,7 @@ const CourseDetailPage = () => {
                                     }}>
                                         <div style={{
                                             width: 36, height: 36, borderRadius: '50%', flexShrink: 0,
-                                            background: curso.tieneAcceso ? 'var(--color-primary)18' : 'var(--color-border)',
+                                            background: curso.tieneAcceso ? 'color-mix(in srgb, var(--color-primary) 18%, transparent)' : 'var(--color-border)',
                                             color: curso.tieneAcceso ? 'var(--color-primary)' : 'var(--color-text-muted)',
                                             display: 'flex', alignItems: 'center', justifyContent: 'center'
                                         }}>

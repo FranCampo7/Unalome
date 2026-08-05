@@ -14,7 +14,7 @@ export const getById = async (req, res, next) => {
     const id = parseInt(req.params.id)
     if (isNaN(id)) return res.status(400).json({ error: 'ID inválido.' })
     // Pasamos el usuarioId para saber si tiene acceso (puede ser null si no está logueado)
-    const curso = await coursesService.getCourseById(id, req.usuario?.id)
+    const curso = await coursesService.getCourseById(id, req.usuario?.id, req.usuario?.rol)
     res.json({ curso })
   } catch (error) { next(error) }
 }

@@ -65,6 +65,9 @@ const isActive = (path) => location.pathname === path
             {esAdmin && (
                 <NavLink to="/admin" active={location.pathname.startsWith('/admin')}>Admin</NavLink>
             )}
+            {(esAlumno || esDocente) && (
+                <NavLink to="/chat" active={location.pathname.startsWith('/chat')}>Mensajes</NavLink>
+            )}
             </div>
 
             {/* Acciones derecha */}
@@ -158,6 +161,9 @@ const isActive = (path) => location.pathname === path
             )}
             {esAdmin && (
                 <MobileLink to="/admin" onClick={() => setMenuOpen(false)}>⚙️ Admin</MobileLink>
+            )}
+            {(esAlumno || esDocente) && (
+                <MobileLink to="/chat" onClick={() => setMenuOpen(false)}>💬 Mensajes</MobileLink>
             )}
 
             {usuario ? (

@@ -66,7 +66,7 @@ const OrdersManager = () => {
             cerrarConfirmar()
             cargarOrdenes()
         } catch (err) {
-            setConfirmError(err.error || err.message || 'No se pudo confirmar la orden.')
+            setConfirmError(err.message || 'No se pudo confirmar la orden.')
         } finally {
             setBusyId(null)
         }
@@ -79,7 +79,7 @@ const OrdersManager = () => {
             await api.put(`/orders/${orden.id}/cancel`)
             cargarOrdenes()
         } catch (err) {
-            alert(err.error || err.message || 'No se pudo cancelar la orden.')
+            alert(err.message || 'No se pudo cancelar la orden.')
         } finally {
             setBusyId(null)
         }

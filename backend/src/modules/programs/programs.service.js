@@ -98,10 +98,10 @@ import prisma from '../../config/db.js'
     return prisma.program.update({
         where: { id },
         data: {
-        ...(data.nombre      && { nombre: data.nombre }),
-        ...(data.descripcion && { descripcion: data.descripcion }),
-        ...(data.imagen      && { imagen: data.imagen }),
-        ...(data.activo !== undefined && { activo: data.activo }),
+        ...(data.nombre      !== undefined && { nombre: data.nombre }),
+        ...(data.descripcion !== undefined && { descripcion: data.descripcion }),
+        ...(data.imagen      !== undefined && { imagen: data.imagen }),
+        ...(data.activo      !== undefined && { activo: data.activo }),
         }
     })
 }

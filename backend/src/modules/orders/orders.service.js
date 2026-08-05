@@ -64,7 +64,7 @@ export const createOrder = async (userId, courseId) => {
     html: `
       <h2>¡Gracias por tu interés en ${orden.course.titulo}!</h2>
       <p>Para completar tu compra, realizá una transferencia por <strong>$${orden.course.precio}</strong> al siguiente alias:</p>
-      <h3 style="background:#f0f0f0;padding:12px;border-radius:8px;">UNALOME.INSTITUTO</h3>
+      <h3 style="background:#f0f0f0;padding:12px;border-radius:8px;">${process.env.ALIAS_TRANSFERENCIA}</h3>
       <p>Una vez realizada, enviá el comprobante respondiendo este email o por WhatsApp.</p>
       <p>Tu acceso se activará dentro de las 24hs hábiles.</p>
       <p><em>Número de orden: #${orden.id}</em></p>

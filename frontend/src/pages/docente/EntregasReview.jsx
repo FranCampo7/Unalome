@@ -1,7 +1,13 @@
 import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import { ArrowLeft, CheckCircle, XCircle, FileText, Download } from 'lucide-react'
+import { ArrowLeft, CheckCircle, XCircle, FileText, Download, MessageCircle } from 'lucide-react'
 import api from '../../api/axios'
+
+// El backend sirve /uploads fuera de /api. En dev, Vite proxea ambos
+// a localhost:3001 (ver vite.config.js), así que basta una ruta relativa.
+// En producción, VITE_API_URL apunta a ".../api" — le sacamos el sufijo
+// para obtener el origen del backend donde también vive /uploads.
+const API_ORIGIN = (import.meta.env.VITE_API_URL || '').replace(/\/api\/?$/, '')
 
 const EntregasReview = () => {
     const { id: programId } = useParams()
@@ -116,9 +122,16 @@ const EntregasReview = () => {
                 {/* Panel de revisión */}
                 {selected && (
                 <div className="card" style={{ padding: 'var(--spacing-xl)', alignSelf: 'flex-start', position: 'sticky', top: 80 }}>
-                    <h3 style={{ fontSize: '1.1rem', marginBottom: 'var(--spacing-md)' }}>
-                    Revisando entrega de {selected.alumno?.nombre}
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--spacing-md)' }}>
+                    <h3 style={{ fontSize: '1.1rem' }}>
+                        Revisando entrega de {selected.alumno?.nombre}
                     </h3>
+                    {selected.alumno?.id && (
+                        <Link to={`/chat/${selected.alumno.id}`} className="btn btn-ghost" style={{ padding: '6px 10px', fontSize: '0.8rem' }}>
+                        <MessageCircle size={14} /> Chatear
+                        </Link>
+                    )}
+                    </div>
                     <p style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)', marginBottom: 'var(--spacing-lg)' }}>
                     Tarea: <strong>{selected.module?.titulo}</strong>
                     </p>
@@ -138,7 +151,7 @@ const EntregasReview = () => {
                     {/* Archivo adjunto */}
                     {selected.archivoUrl && (
                     <a
-                        href={`http://localhost:3001${selected.archivoUrl}`}
+                        href={`${API_ORIGIN}${selected.archivoUrl}`}
                         target="_blank" rel="noopener noreferrer"
                         className="btn btn-ghost"
                         style={{ marginBottom: 'var(--spacing-lg)', display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: '0.85rem' }}

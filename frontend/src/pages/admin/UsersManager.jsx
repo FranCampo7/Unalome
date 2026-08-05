@@ -115,7 +115,7 @@ const UsersManager = () => {
             cerrarModal()
             cargarUsuarios()
         } catch (err) {
-            setFormError(err.error || err.message || 'No se pudo guardar el usuario.')
+            setFormError(err.message || 'No se pudo guardar el usuario.')
         } finally {
             setBusy(false)
         }
@@ -136,7 +136,7 @@ const UsersManager = () => {
             }
             cargarUsuarios()
         } catch (err) {
-            alert(err.error || err.message || 'No se pudo actualizar el usuario.')
+            alert(err.message || 'No se pudo actualizar el usuario.')
         } finally {
             setBusy(false)
         }
@@ -167,7 +167,7 @@ const UsersManager = () => {
             await api.post(`/users/${enrollAlumno.id}/enroll`, { programId: enrollProgramId })
             cerrarEnroll()
         } catch (err) {
-            setEnrollError(err.error || err.message || 'No se pudo inscribir al alumno.')
+            setEnrollError(err.message || 'No se pudo inscribir al alumno.')
         } finally {
             setBusy(false)
         }

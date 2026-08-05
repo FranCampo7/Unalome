@@ -14,7 +14,7 @@ export const getAllCourses = async (soloPublicados = true) => {
   })
 }
 
-export const getCourseById = async (id, usuarioId = null) => {
+export const getCourseById = async (id, usuarioId = null, rol = null) => {
   const curso = await prisma.course.findUnique({
     where: { id },
     include: {
@@ -38,7 +38,7 @@ export const getCourseById = async (id, usuarioId = null) => {
   }
 
   // Si el curso no está publicado, solo el admin puede verlo
-  if (!curso.publicado && !usuarioId) {
+  if (!curso.publicado && rol !== 'ADMIN') {
     const error = new Error('Curso no disponible.')
     error.statusCode = 404
     throw error
