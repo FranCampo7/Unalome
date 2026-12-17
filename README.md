@@ -13,8 +13,9 @@
 - **Gestión de Programas**: Creación y organización modular de contenidos
 - **Sistema de Tareas**: Entregas por alumnos y revisión por docentes
 - **Chat 1:1** entre alumno y docente
+- **Progreso por programa** y solicitud de certificado al completarlo
 - **Carrito de compras** y gestión de órdenes
-- **Integraciones**: Cloudinary (imágenes), Nodemailer (emails)
+- **Integraciones**: Nodemailer (emails)
 - **Diseño**: Moderno, responsive y amigable
 
 ---
@@ -25,7 +26,7 @@
 |--------------|------------------------------------------|
 | **Frontend** | React + Vite, Zustand, Axios, Lucide Icons |
 | **Backend**  | Node.js, Express, Prisma, PostgreSQL, JWT |
-| **Otros**    | Cloudinary, Nodemailer, Multer           |
+| **Otros**    | Nodemailer, Multer                       |
 
 ---
 

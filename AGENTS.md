@@ -5,9 +5,9 @@
 | Capa | Tecnologías |
 |------|------------|
 | **Frontend** | React 18 + Vite 5, Zustand, Axios, React Router 6, Lucide Icons, CSS (Montserrat + Inter) |
-| **Backend**  | Node.js + Express (ESM), Prisma + PostgreSQL, JWT, Multer, Cloudinary, Nodemailer |
+| **Backend**  | Node.js + Express (ESM), Prisma + PostgreSQL, JWT, Multer, Nodemailer (Cloudinary está en las dependencias, pero sin integrar) |
 
-No tests, no linter, no typecheck, no CI/CD.
+Pruebas funcionales de la API en `tests/` (`node tests/seed-full.js` y `node tests/api-test.mjs`, con el backend corriendo). No linter, no typecheck, no CI/CD.
 
 ## Comandos exactos
 
@@ -50,7 +50,7 @@ Servidor backend en `http://localhost:3001`, frontend en `http://localhost:5173`
 
 ## Quirks
 
-- **`.gitignore` ignora nuevas migraciones**: `prisma/migrations/*/` evita que nuevas migraciones sean trackeadas. Solo la migración inicial `20260618205918_init` está commitida. Migraciones recientes (ej: `20260625223000_add_subject`) no aparecen en `git status` — revisar si es intencional antes de deployar.
+- **Migraciones de Prisma**: se versionan en `backend/prisma/migrations/`. La regla `prisma/migrations/*/` del `.gitignore` no las alcanza, porque apunta a la raíz del repo: commitear cada migración nueva.
 - **`/uploads` sirve archivos estáticos** para submissions de alumnos. Vite proxy también mapea `/uploads` → `localhost:3001` en dev.
 - **Seguridad**: `helmet()` + rate limiting global (100 req/15min) + rate limit específico en auth (10 intentos/15min).
 - **Email**: singleton en `backend/src/config/email.js`. Todos los servicios importan `enviarEmail` de ahí.
